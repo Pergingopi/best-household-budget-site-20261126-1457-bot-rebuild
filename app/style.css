@@ -1,0 +1,214 @@
+/* HearthLedger styles: one small stylesheet, no framework. Sections below
+   follow the page order: base, header, dashboard, planner, save page,
+   guide and checklist, footer, then the phone layout. */
+
+:root {
+  --green: #2e7d5b;
+  --amber: #d98e2b;
+  --blue: #3a6ea5;
+  --ink: #1c1c1c;
+  --muted: #5c5c5c;
+  --line: #e3e3e3;
+  --card: #f7f5f0;
+  --accent: #2e7d5b;
+}
+
+/* --- Base --------------------------------------------------------------- */
+
+* { box-sizing: border-box; }
+
+body {
+  background: #fff;
+  color: var(--ink);
+  font: 17px/1.55 system-ui, -apple-system, sans-serif;
+  margin: 0 auto;
+  max-width: 980px;
+  padding: 0 16px 48px;
+}
+
+a { color: var(--accent); }
+
+h1 { font-size: 30px; line-height: 1.2; margin: 28px 0 8px; }
+h2 { font-size: 21px; margin: 24px 0 8px; }
+
+.lede { color: var(--muted); font-size: 18px; max-width: 640px; }
+.hint { color: var(--muted); font-size: 14px; }
+
+/* --- Header and navigation ---------------------------------------------- */
+
+header {
+  align-items: baseline;
+  border-bottom: 2px solid var(--green);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  padding: 16px 0;
+}
+
+.brand {
+  color: var(--green);
+  font-size: 24px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+nav { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+
+nav a {
+  border-bottom: 2px solid transparent;
+  color: var(--ink);
+  padding: 4px 2px;
+  text-decoration: none;
+}
+
+nav a:hover { color: var(--green); }
+nav a.active { border-bottom-color: var(--green); color: var(--green); font-weight: 600; }
+
+/* --- Buttons -------------------------------------------------------------- */
+
+.button {
+  background: var(--green);
+  border-radius: 8px;
+  color: #fff;
+  display: inline-block;
+  font-weight: 600;
+  margin: 8px 8px 0 0;
+  padding: 10px 18px;
+  text-decoration: none;
+}
+
+.button.secondary { background: #fff; border: 2px solid var(--green); color: var(--green); }
+
+/* --- Dashboard: summary cards ------------------------------------------- */
+
+.cards {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 20px 0;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+
+.card span { color: var(--muted); display: block; font-size: 14px; }
+.card strong { font-size: 26px; }
+.card strong.positive { color: var(--green); }
+.card strong.negative { color: #b3261e; }
+
+/* --- Dashboard: donut and 50/30/20 bars --------------------------------- */
+
+.split {
+  align-items: start;
+  display: grid;
+  gap: 24px;
+  grid-template-columns: 1fr 1fr;
+}
+
+.donut-wrap { align-items: center; display: flex; flex-direction: column; }
+.donut-total { fill: var(--ink); font-size: 22px; font-weight: 700; }
+.donut-label { fill: var(--muted); font-size: 11px; }
+
+.legend { list-style: none; margin: 12px 0 0; padding: 0; }
+.legend li { margin: 4px 0; }
+.swatch { border-radius: 3px; display: inline-block; height: 12px; margin-right: 8px; width: 12px; }
+
+.rule-bar { margin-bottom: 18px; }
+.rule-head { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; }
+.rule-numbers { color: var(--muted); font-size: 14px; }
+.bar-track {
+  background: #eee;
+  border-radius: 9px;
+  height: 18px;
+  margin-top: 6px;
+  overflow: visible;
+  position: relative;
+}
+.bar-fill { background: var(--green); border-radius: 9px; height: 100%; }
+.rule-bar[data-group="wants"] .bar-fill { background: var(--amber); }
+.rule-bar[data-group="savings"] .bar-fill { background: var(--blue); }
+.bar-target {
+  background: var(--ink);
+  bottom: -3px;
+  position: absolute;
+  top: -3px;
+  width: 2px;
+}
+.rule-status { color: var(--muted); font-size: 14px; margin: 6px 0 0; }
+.rule-status [data-status="over"] { color: #b3261e; font-weight: 700; }
+.rule-status [data-status="under"] { color: var(--amber); font-weight: 700; }
+.rule-status [data-status="on track"] { color: var(--green); font-weight: 700; }
+
+/* --- Planner -------------------------------------------------------------- */
+
+.planner-grid { align-items: start; display: grid; gap: 24px; grid-template-columns: 1.4fr 1fr; }
+.sticky { position: sticky; top: 12px; }
+
+.income-line { display: block; font-size: 18px; font-weight: 600; margin: 16px 0 4px; }
+.income-line input, .money-input input {
+  border: 1px solid #bbb;
+  border-radius: 6px;
+  font: inherit;
+  padding: 6px 8px;
+  text-align: right;
+  width: 130px;
+}
+.income-line input { width: 160px; }
+
+.cat-group { border: 1px solid var(--line); border-radius: 10px; margin: 16px 0; padding: 8px 16px 12px; }
+.cat-group legend { font-weight: 700; padding: 0 6px; }
+.cat-group ul { list-style: none; margin: 0; padding: 0; }
+.cat-row {
+  align-items: center;
+  border-bottom: 1px solid #f0f0f0;
+  display: grid;
+  gap: 2px 12px;
+  grid-template-columns: 1fr auto;
+  padding: 9px 0;
+}
+.cat-row:last-child { border-bottom: 0; }
+.cat-row label { font-weight: 600; }
+.cat-tip { color: var(--muted); font-size: 13px; grid-column: 1; }
+.money-input { font-weight: 600; grid-column: 2; grid-row: 1 / span 2; white-space: nowrap; }
+
+/* --- Save more page ------------------------------------------------------- */
+
+.scenarios { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; list-style: none; padding: 0; }
+.scenario { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.scenario p { margin: 8px 0; }
+.save-amount { font-size: 15px; }
+.save-total { font-size: 19px; font-weight: 600; }
+
+table.projection { border-collapse: collapse; max-width: 560px; width: 100%; }
+table.projection th, table.projection td { border-bottom: 1px solid var(--line); padding: 7px 10px; text-align: right; }
+table.projection th:first-child, table.projection td:first-child { text-align: left; }
+table.projection tr:last-child td { font-weight: 700; }
+
+/* --- Guide and checklist -------------------------------------------------- */
+
+.guide-step { border-left: 4px solid var(--green); margin: 20px 0; padding: 2px 0 2px 16px; }
+.guide-step h2 { margin-top: 0; }
+
+.checklist { list-style: none; max-width: 640px; padding: 0; }
+.checklist li { border-bottom: 1px solid var(--line); font-size: 18px; padding: 10px 0; }
+.checklist input, .scenario input { accent-color: var(--green); height: 18px; vertical-align: -3px; width: 18px; }
+
+/* --- Footer --------------------------------------------------------------- */
+
+footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; margin-top: 48px; padding-top: 16px; }
+
+/* --- Phone layout --------------------------------------------------------- */
+
+@media (max-width: 700px) {
+  h1 { font-size: 25px; }
+  .cards { grid-template-columns: 1fr; }
+  .split, .planner-grid, .scenarios { grid-template-columns: 1fr; }
+  .sticky { position: static; }
+  .cat-row { grid-template-columns: 1fr; }
+  .money-input { grid-column: auto; grid-row: auto; }
+  .cat-tip { grid-column: auto; }
+}
